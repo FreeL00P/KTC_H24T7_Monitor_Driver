@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:KtcMonitorControl"
         xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
-        Title="KTC H24T7 调节" Width="506" SizeToContent="Height"
+        Title="KTC H24T7 调节" Icon="Assets/KtcMonitor.ico" Width="506" SizeToContent="Height"
         ResizeMode="CanMinimize" WindowStyle="None" WindowStartupLocation="CenterScreen"
         Background="{StaticResource WindowBackground}" Foreground="{StaticResource TextPrimary}"
         FontFamily="Segoe UI Variable, Microsoft YaHei UI, Segoe UI"
@@ -32,11 +32,8 @@
                         </Button>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                        <Viewbox Width="16" Height="16" Margin="0,0,8,0">
-                            <Path Data="M 2,3 H 18 V 14 H 2 Z M 10,14 V 18 M 6,18 H 14"
-                                  Stroke="#B9CAFA" StrokeThickness="1.6" StrokeLineJoin="Round"
-                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
-                        </Viewbox>
+                        <Image Width="20" Height="20" Margin="0,0,8,0"
+                               Source="{Binding Icon, RelativeSource={RelativeSource AncestorType=Window}}" />
                         <TextBlock Text="显示器控制" FontSize="12" Foreground="{StaticResource TextSecondary}"
                                    VerticalAlignment="Center" />
                     </StackPanel>
