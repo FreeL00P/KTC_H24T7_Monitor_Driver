@@ -1,0 +1,44 @@
+<UserControl x:Class="KtcMonitorControl.LevelCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Border Background="{StaticResource CardBackground}" BorderBrush="{StaticResource CardBorder}"
+            BorderThickness="1" CornerRadius="13" Padding="15,13,15,10">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid Margin="0,0,12,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <Border x:Name="IconSurface" Width="39" Height="39" CornerRadius="10" VerticalAlignment="Top">
+                    <Viewbox Width="18" Height="18">
+                        <Path x:Name="Icon" StrokeThickness="1.6" StrokeLineJoin="Round"
+                              StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                    </Viewbox>
+                </Border>
+                <StackPanel Grid.Column="1" Margin="11,0,0,0" VerticalAlignment="Center">
+                    <TextBlock x:Name="LevelName" FontSize="15" FontWeight="SemiBold" />
+                    <TextBlock x:Name="Status" Margin="0,2,0,0" FontSize="11.5" TextWrapping="Wrap"
+                               Foreground="{StaticResource TextSecondary}" />
+                </StackPanel>
+            </Grid>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right"
+                        VerticalAlignment="Top" Margin="0,0,2,6">
+                <TextBlock x:Name="ValueLabel" Text="—" FontSize="29" FontWeight="SemiBold" />
+                <TextBlock x:Name="PercentSign" Text="%" FontSize="13" Foreground="{StaticResource TextSecondary}"
+                           Margin="3,0,0,5" VerticalAlignment="Bottom" Visibility="Collapsed" />
+            </StackPanel>
+            <Slider x:Name="Level" Grid.Row="1" Style="{StaticResource LevelSlider}" IsEnabled="False"
+                    Margin="0,0,13,0" ValueChanged="LevelChanged" />
+            <Button x:Name="Apply" Grid.Row="1" Grid.Column="1" Style="{StaticResource ApplyButton}"
+                    Content="应用" IsEnabled="False" Click="ApplyClick" />
+        </Grid>
+    </Border>
+</UserControl>
