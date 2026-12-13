@@ -1,9 +1,14 @@
+using System.ComponentModel;
 using System.Windows;
+using System.Windows.Threading;
 
 namespace KtcMonitorControl;
 
 public partial class ControlWindow : Window
 {
+    private bool closing;
+    private bool closeConfirmed;
+
     public ControlWindow()
     {
         InitializeComponent();
@@ -14,6 +19,7 @@ public partial class ControlWindow : Window
             "M 2,7 H 5 L 9,3 V 17 L 5,13 H 2 Z M 12,7 A 4,4 0 0 1 12,13 M 15,4 A 8,8 0 0 1 15,16",
             EndpointVolume.Read, EndpointVolume.Write, "请在 Windows 声音设置中确认 H24T7 音频输出已启用。");
         Loaded += async (_, _) => await RefreshLevels();
+        Closing += RestoreBeforeClosing;
     }
 
     private async void RefreshClick(object sender, RoutedEventArgs e) => await RefreshLevels();
@@ -34,4 +40,28 @@ public partial class ControlWindow : Window
     private void MinimizeClick(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
 
     private void CloseClick(object sender, RoutedEventArgs e) => Close();
+
+    private async void RestoreBeforeClosing(object? sender, CancelEventArgs e)
+    {
+        if (closeConfirmed)
+            return;
+        if (!closing && !BrightnessCard.HasUnfinishedWork && !VolumeCard.HasUnfinishedWork)
+            return;
+
+        e.Cancel = true;
+        if (closing)
+            return;
+
+        closing = true;
+        IsEnabled = false;
+        await Dispatcher.Yield();
+        var restored = await Task.WhenAll(BrightnessCard.RestorePreview(), VolumeCard.RestorePreview());
+        IsEnabled = true;
+        closeConfirmed = restored.All(result => result) ||
+            MessageBox.Show(this, "有设置未能还原到预览前的数值。仍要关闭窗口吗？",
+                Title, MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) == MessageBoxResult.Yes;
+        closing = false;
+        if (closeConfirmed)
+            Close();
+    }
 }

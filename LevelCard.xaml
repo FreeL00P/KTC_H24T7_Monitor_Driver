@@ -37,8 +37,12 @@
             </StackPanel>
             <Slider x:Name="Level" Grid.Row="1" Style="{StaticResource LevelSlider}" IsEnabled="False"
                     Margin="0,0,13,0" ValueChanged="LevelChanged" />
-            <Button x:Name="Apply" Grid.Row="1" Grid.Column="1" Style="{StaticResource ApplyButton}"
-                    Content="应用" IsEnabled="False" Click="ApplyClick" />
+            <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal">
+                <Button x:Name="Restore" Style="{StaticResource PanelButton}" Margin="0,0,7,0"
+                        Content="还原" IsEnabled="False" Click="RestoreClick" />
+                <Button x:Name="Apply" Style="{StaticResource ApplyButton}"
+                        Content="应用" IsEnabled="False" Click="ApplyClick" />
+            </StackPanel>
         </Grid>
     </Border>
 </UserControl>
